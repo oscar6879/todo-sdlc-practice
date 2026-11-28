@@ -1,0 +1,740 @@
+{
+  "version": 3,
+  "built_at": "2026-11-28T16:54:45.299573+00:00",
+  "artifacts": [
+    {
+      "plugin": "tech",
+      "id": "ADR-001",
+      "type": "adr",
+      "status": "review",
+      "phase": "T2",
+      "file": "C:\\1Code\\TodoApp\\docs\\technical\\02-decisions\\adr-001-html-thuan-localstorage.md",
+      "upstream": [
+        "ba/EP-001",
+        "ba/FEA-001",
+        "ba/Story-001",
+        "ba/Story-002",
+        "ba/Story-003"
+      ],
+      "title": "Dùng HTML/JS thuần và localStorage cho ứng dụng Todo",
+      "audit_ref": "_audit/tech/ADR-001.jsonl#0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "downstream": [
+        "dev/TASK-001",
+        "dev/TASK-002",
+        "dev/TASK-003"
+      ],
+      "depth": 0,
+      "parent": null,
+      "next_statuses": [
+        "approved",
+        "draft",
+        "rejected"
+      ]
+    },
+    {
+      "plugin": "ba",
+      "id": "CHR-01",
+      "type": "project-charter",
+      "status": "draft",
+      "phase": "phase-0",
+      "file": "C:\\1Code\\TodoApp\\docs\\business-analysis\\00-initiation\\charter\\project-charter.md",
+      "upstream": [],
+      "title": "Việc cần làm có hạn và ưu tiên",
+      "audit_ref": "_audit/ba/CHR-01.jsonl#0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "downstream": [
+        "ba/EP-001"
+      ],
+      "depth": 0,
+      "parent": null,
+      "next_statuses": [
+        "review",
+        "approved",
+        "locked",
+        "deleted",
+        "deprecated",
+        "superseded",
+        "amended",
+        "rejected"
+      ]
+    },
+    {
+      "plugin": "tech",
+      "id": "COMP-001",
+      "type": "comp",
+      "status": "draft",
+      "phase": "T2",
+      "file": "C:\\1Code\\TodoApp\\docs\\technical\\01-architecture\\components\\comp-001-todo-store.md",
+      "upstream": [
+        "ba/Story-001",
+        "ba/Story-002",
+        "ba/Story-003"
+      ],
+      "title": "TodoStore và giao diện danh sách việc",
+      "audit_ref": "_audit/tech/COMP-001.jsonl#0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "downstream": [],
+      "depth": 0,
+      "parent": null,
+      "next_statuses": [
+        "review",
+        "approved",
+        "locked",
+        "deleted",
+        "deprecated",
+        "superseded",
+        "rejected"
+      ]
+    },
+    {
+      "plugin": "dev",
+      "id": "TASK-001",
+      "type": "STORE",
+      "status": "approved",
+      "phase": "dev",
+      "file": "C:\\1Code\\TodoApp\\tasks\\items\\TASK-001-lop-luu-tru-todostore-va-them-viec.md",
+      "upstream": [
+        "ba/Story-001",
+        "tech/ADR-001"
+      ],
+      "title": "Lop luu tru TodoStore va them viec",
+      "audit_ref": "_audit/dev/TASK-001.jsonl#4e505c4255d7360a84108d22c5d7986a7d2a2605fc4e4d839a2f7530746c7fb1",
+      "hash": "4e505c4255d7360a84108d22c5d7986a7d2a2605fc4e4d839a2f7530746c7fb1",
+      "lifecycle_status": "done",
+      "feature": "FEA-001",
+      "downstream": [],
+      "depth": 0,
+      "parent": null,
+      "next_statuses": [
+        "draft",
+        "review",
+        "locked",
+        "deleted"
+      ]
+    },
+    {
+      "plugin": "dev",
+      "id": "TASK-002",
+      "type": "UI",
+      "status": "approved",
+      "phase": "dev",
+      "file": "C:\\1Code\\TodoApp\\tasks\\items\\TASK-002-giao-dien-hoan-thanh-va-xoa-viec.md",
+      "upstream": [
+        "ba/Story-002",
+        "tech/ADR-001"
+      ],
+      "title": "Giao dien hoan thanh va xoa viec",
+      "audit_ref": "_audit/dev/TASK-002.jsonl#59bcd2cb5b516d8e5572b36077013c5738f5efa0bb1b3806da3f25143cb73c92",
+      "hash": "59bcd2cb5b516d8e5572b36077013c5738f5efa0bb1b3806da3f25143cb73c92",
+      "lifecycle_status": "done",
+      "feature": "FEA-001",
+      "depends_on": [
+        "TASK-001"
+      ],
+      "downstream": [],
+      "depth": 0,
+      "parent": null,
+      "next_statuses": [
+        "draft",
+        "review",
+        "locked",
+        "deleted"
+      ]
+    },
+    {
+      "plugin": "dev",
+      "id": "TASK-003",
+      "type": "UI",
+      "status": "approved",
+      "phase": "dev",
+      "file": "C:\\1Code\\TodoApp\\tasks\\items\\TASK-003-loc-danh-sach-va-to-mau-viec-qua-han.md",
+      "upstream": [
+        "ba/Story-003",
+        "tech/ADR-001"
+      ],
+      "title": "Loc danh sach va to mau viec qua han",
+      "audit_ref": "_audit/dev/TASK-003.jsonl#97633dae50669b160419ccbc08e21ec8c6f85aac9aeffa91e83e75f06d84af01",
+      "hash": "97633dae50669b160419ccbc08e21ec8c6f85aac9aeffa91e83e75f06d84af01",
+      "lifecycle_status": "done",
+      "feature": "FEA-001",
+      "depends_on": [
+        "TASK-001"
+      ],
+      "downstream": [],
+      "depth": 0,
+      "parent": null,
+      "next_statuses": [
+        "draft",
+        "review",
+        "locked",
+        "deleted"
+      ]
+    },
+    {
+      "plugin": "ba",
+      "id": "EP-001",
+      "type": "epic-section",
+      "status": "draft",
+      "phase": "phase-2",
+      "file": "C:\\1Code\\TodoApp\\docs\\business-analysis\\02-functional-groups\\epics\\epic-001.md",
+      "upstream": [
+        "ba/CHR-01"
+      ],
+      "title": "Quản lý việc cần làm",
+      "audit_ref": "_audit/ba/EP-001.jsonl#0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "downstream": [
+        "ba/FEA-001",
+        "ba/Story-001",
+        "ba/Story-002",
+        "ba/Story-003",
+        "tech/ADR-001"
+      ],
+      "depth": 1,
+      "parent": "ba/CHR-01",
+      "next_statuses": [
+        "review",
+        "approved",
+        "locked",
+        "deleted",
+        "deprecated",
+        "superseded",
+        "amended",
+        "rejected"
+      ]
+    },
+    {
+      "plugin": "ba",
+      "id": "FEA-001",
+      "type": "feature",
+      "status": "draft",
+      "phase": "phase-3",
+      "file": "C:\\1Code\\TodoApp\\docs\\business-analysis\\02-functional-groups\\epics\\features\\epic-001\\feature-001-quan-ly-viec\\feature-001-quan-ly-viec.md",
+      "upstream": [
+        "ba/EP-001"
+      ],
+      "title": "Quản lý danh sách việc",
+      "audit_ref": "_audit/ba/FEA-001.jsonl#0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "downstream": [
+        "ba/Story-001",
+        "ba/Story-002",
+        "ba/Story-003",
+        "tech/ADR-001"
+      ],
+      "depth": 2,
+      "parent": "ba/EP-001",
+      "next_statuses": [
+        "review",
+        "approved",
+        "locked",
+        "deleted",
+        "deprecated",
+        "superseded",
+        "amended",
+        "rejected"
+      ]
+    },
+    {
+      "plugin": "ba",
+      "id": "Story-001",
+      "type": "user-story",
+      "status": "draft",
+      "phase": "phase-3",
+      "file": "C:\\1Code\\TodoApp\\docs\\business-analysis\\02-functional-groups\\epics\\features\\epic-001\\feature-001-quan-ly-viec\\stories\\story-001.md",
+      "upstream": [
+        "ba/EP-001",
+        "ba/FEA-001"
+      ],
+      "title": "Thêm việc có hạn và ưu tiên",
+      "audit_ref": "_audit/ba/Story-001.jsonl#0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "downstream": [
+        "tech/COMP-001",
+        "tech/ADR-001",
+        "dev/TASK-001"
+      ],
+      "depth": 3,
+      "parent": "ba/FEA-001",
+      "next_statuses": [
+        "review",
+        "approved",
+        "locked",
+        "deleted",
+        "deprecated",
+        "superseded",
+        "amended",
+        "rejected"
+      ]
+    },
+    {
+      "plugin": "ba",
+      "id": "Story-002",
+      "type": "user-story",
+      "status": "draft",
+      "phase": "phase-3",
+      "file": "C:\\1Code\\TodoApp\\docs\\business-analysis\\02-functional-groups\\epics\\features\\epic-001\\feature-001-quan-ly-viec\\stories\\story-002.md",
+      "upstream": [
+        "ba/EP-001",
+        "ba/FEA-001"
+      ],
+      "title": "Hoàn thành và xóa việc",
+      "audit_ref": "_audit/ba/Story-002.jsonl#0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "downstream": [
+        "tech/COMP-001",
+        "tech/ADR-001",
+        "dev/TASK-002"
+      ],
+      "depth": 3,
+      "parent": "ba/FEA-001",
+      "next_statuses": [
+        "review",
+        "approved",
+        "locked",
+        "deleted",
+        "deprecated",
+        "superseded",
+        "amended",
+        "rejected"
+      ]
+    },
+    {
+      "plugin": "ba",
+      "id": "Story-003",
+      "type": "user-story",
+      "status": "draft",
+      "phase": "phase-3",
+      "file": "C:\\1Code\\TodoApp\\docs\\business-analysis\\02-functional-groups\\epics\\features\\epic-001\\feature-001-quan-ly-viec\\stories\\story-003.md",
+      "upstream": [
+        "ba/EP-001",
+        "ba/FEA-001"
+      ],
+      "title": "Xem và lọc danh sách",
+      "audit_ref": "_audit/ba/Story-003.jsonl#0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "downstream": [
+        "tech/COMP-001",
+        "tech/ADR-001",
+        "dev/TASK-003"
+      ],
+      "depth": 3,
+      "parent": "ba/FEA-001",
+      "next_statuses": [
+        "review",
+        "approved",
+        "locked",
+        "deleted",
+        "deprecated",
+        "superseded",
+        "amended",
+        "rejected"
+      ]
+    }
+  ],
+  "knowledge": [
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-AC-01",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "AC = test boundary - no behavior outside",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "ac"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-AC-02",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "UAT Test Cases must cite Story AC ID",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "ac"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-GOVTECH-01",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "NĐ 73 compliance must be tagged early",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "govtech"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-INTEG-01",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "Tech traceability via read-only lookup (DAG principle)",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "integ"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-NFR-01",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "NFR without measurable target = unverifiable",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "nfr"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-PROC-01",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "Stakeholder sign-off vague = scope creep",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "proc"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-PROC-02",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "Cross-phase contradiction = wasted effort",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "proc"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-PROC-03",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "Manual ecosystem-meta-v1 status edit = audit gap",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "proc"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-REQ-01",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "Story without explicit AC = stakeholder dispute",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "req"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-BA-REQ-02",
+      "family": "lesson",
+      "plugin": "ba",
+      "title": "Duplicate Story intent = scope drift",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "req"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\business-analysis-plugin\\skills\\ba-automator\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-01",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "2-ID Convention",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-02",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Pagination Canonical",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-03",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Source-of-Truth Hierarchy",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-04",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Maturity-First",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": [
+        "tech/ADR-007"
+      ]
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-05",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Schema-Driven Validation",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-06",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Atomic Mutation",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-07",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Anchor Stability Contract",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-08",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Internal Path Skip",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-09",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Dependency Inversion",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "DP-TECH-10",
+      "family": "design-principle",
+      "plugin": "tech",
+      "title": "Auto-Filter Data Layer",
+      "status": "Active",
+      "active": true,
+      "tags": [],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\design-principles.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-API-01",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "2-ID mandatory",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "api"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-API-02",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "Pagination canonical",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "api"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-API-03",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "Verify before issue report",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "api"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-INT-01",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "Mandatory test cases per epic",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "int"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-INT-02",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "E2E real detects drift",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "int"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-INT-03",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "Doc drift sync checklist",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "int"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-SCHEMA-01",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "Gap analysis 4 sources",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "schema"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-SCHEMA-02",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "Doc-first not code-first",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "schema"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-SCHEMA-03",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "Controller verification",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "schema"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    },
+    {
+      "kind": "knowledge",
+      "code": "LL-TECH-SEC-01",
+      "family": "lesson",
+      "plugin": "tech",
+      "title": "Permissions non-empty check",
+      "status": "Active",
+      "active": true,
+      "tags": [
+        "sec"
+      ],
+      "path": "C:\\1Code\\TodoApp\\plugins\\technical-plugin\\skills\\tech-architect\\references\\lessons-learned.md",
+      "refs": []
+    }
+  ]
+}

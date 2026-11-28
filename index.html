@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Việc cần làm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Việc cần làm</h1>
+
+    <form id="add-form" autocomplete="off">
+      <input id="title" type="text" placeholder="Tên việc" aria-label="Tên việc">
+      <input id="due" type="date" aria-label="Hạn">
+      <select id="priority" aria-label="Ưu tiên">
+        <option value="high">Ưu tiên cao</option>
+        <option value="medium" selected>Ưu tiên vừa</option>
+        <option value="low">Ưu tiên thấp</option>
+      </select>
+      <button type="submit">Thêm</button>
+    </form>
+    <p id="error" role="alert"></p>
+
+    <div class="filters">
+      <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-filter="open" aria-pressed="false">Chưa xong</button>
+      <button type="button" data-filter="done" aria-pressed="false">Đã xong</button>
+    </div>
+
+    <ul id="list"></ul>
+    <p id="empty" hidden>Chưa có việc nào</p>
+    <p class="note">Dữ liệu lưu trên trình duyệt này. Xóa dữ liệu trình duyệt sẽ mất danh sách.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+# dev-plugin global defaults (apply when project khong override)
+# Per-project config tai .claude/dev-plugin-config.yml co priority cao hon
+#
+# DM-08 (docs/29): section `defaults:` duoi day la DOCUMENTATION-ONLY -
+# config_loader.load_config() CHI doc .claude/dev-plugin-config.yml, KHONG doc
+# file nay. Runtime defaults that nam trong config_loader.DEFAULTS
+# (skills/dev-task-lifecycle/scripts/config_loader.py). Khi sua default phai
+# sync ca 2 noi de doc khong lech code.
+
+defaults:
+  language: vi  # vi | en
+
+  # Agent model profiles (v0.4.0+). Profile = mapping role -> Claude model.
+  # Source of truth at runtime is agents/dev-{tech-lead,executor,reviewer}.md
+  # frontmatter `model:` field. Use `/dev-config-models <profile>` to switch.
+  models:
+    active_profile: performance       # performance | economy | explicit
+    profiles:
+      performance:                    # max quality (default)
+        tech_lead: opus
+        executor: haiku
+        reviewer: sonnet
+      economy:                        # lower token cost
+        tech_lead: sonnet
+        executor: haiku
+        reviewer: haiku
+      explicit:                       # user-defined overrides
+        tech_lead: opus
+        executor: haiku
+        reviewer: sonnet
+    # Optional override layers (highest priority last in resolution)
+    per_stack: {}                     # vd. { be-java: economy, fe-nextjs: performance }
+    per_workflow: {}                  # vd. { change-request: { tech_lead: opus } }
+
+  task_management:
+    enabled: true
+    tasks_path: tasks/items/
+    index_file: TASKS.md
+    dashboard_output: tasks/index.html
+    id_prefix: TASK
+    feature_prefix: FEA   # ADR-026 D4: khop BA canonical FEA-NNN (project cu set FEAT van chay)
+
+  validation:
+    schema: strict        # strict | lenient
+    semantic: warn        # warn | block (block = exit code 2 stops workflow)
+    arch_violation: warn  # warn | block
+
+  ba_integration:
+    # DM-08: false khop runtime default (config_loader.DEFAULTS + docs/config-schema.md)
+    enabled: false
+    artifacts_path: docs/business-analysis/
+    auto_link: true       # Tu dong link BA-ID vao TASK frontmatter
+
+  # Phase C C1 migration note: external_registries: moved từ defaults section
+  # lên top-level cho consistency với technical-plugin (xem dưới).
+  # Backward compat: validate_task.py vẫn đọc defaults.external_registries (nếu user
+  # config cũ) với DeprecationWarning. Remove fallback Phase D.
+
+  strict_mode:
+    enabled: false
+    coverage_threshold: 80
+    require_integration_test_doc: true
+    lock_after_deploy: false
+
+  # FR-048: lint-baseline ratchet - dong bang lint-debt cu, chan loi lint MOI
+  # tai task finish (so per-file errorCount vs base_ref snapshot luc start).
+  # mode: warn (default, do nhieu) | block (exit 9). Stack chi tham gia khi khai
+  # command xuat per-file JSON errorCount.
+  lint_ratchet:
+    enabled: false
+    mode: warn
+    stacks: {}
+    # Vi du bat cho fe-nextjs:
+    # stacks:
+    #   fe-nextjs:
+    #     command: "npx eslint -f json"
+    #     cwd: app-fe
+    #     include: ["app-fe/src/**/*.ts", "app-fe/src/**/*.tsx"]
+
+# ==============================
+# Cross-plugin Registry Discovery (Phase B.5 R14 + Phase C C1 expansion)
+# ==============================
+# Allow dev-plugin tools resolve cross-plugin references via explicit user-configured
+# paths. KHÔNG implicit runtime cross-plugin reads (DP-DEV-10 vendor pattern compliance)
+# - explicit user opt-in qua entries below.
+#
+# Schema (Phase C C1 kind enum - per A1):
+#   external_registries:
+#     - kind: dp | tasks | tech_artifacts   # Required v0.5+; missing defaults `dp` (V3 backward compat)
+#       prefix: <id-prefix>                  # vd DP-TECH-, ARCH- (kind-specific)
+#       path: <relative-path-to-plugin-root> # vd ../technical-plugin/.../design-principles.md
+#       plugin: <source-plugin-name>         # informational
+#       note: <description>                  # optional
+#
+# Phase C C1 migration: external_registries: moved từ defaults section LÊN TOP-LEVEL
+# cho consistency với technical-plugin. Backward compat: validate_task.py vẫn đọc
+# defaults.external_registries nếu user config cũ với DeprecationWarning.
+#
+# Default: empty list -> backward compat (silent skip cross-plugin refs).
+external_registries: []
+# Examples (uncomment khi cần):
+#
+# # 1. DP citation cross-plugin (Phase B.5 R14):
+# - kind: dp
+#   prefix: DP-TECH-
+#   path: ../technical-plugin/skills/tech-architect/references/design-principles.md
+#   plugin: technical-plugin
+#   note: "Allow cite DP-TECH-* trong dev TASK frontmatter (cross-plugin advisory)"
+
+# Stack adapter registry - liet ke adapter ban kem trong plugin nay
+adapters:
+  - be-java        # Phase 5 MVP
+  - fe-nextjs      # Phase 4 MVP
+  - _shared        # Helper adapter (always loaded)
+  # Adapter sau MVP:
+  # - be-python     # Phase 3 - hoan lai
+  # - be-nestjs     # Phase 6
+  # - be-go-fiber   # Phase 6
+  # - fe-vite       # Phase 6
+  # - fe-astro      # Phase 6

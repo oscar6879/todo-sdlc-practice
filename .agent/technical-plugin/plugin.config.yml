@@ -1,0 +1,150 @@
+# technical-plugin Configuration
+# Thay đổi docs_root để phù hợp với cấu trúc thư mục của từng dự án.
+# Tất cả output của technical-plugin sẽ được đặt trong thư mục này.
+
+docs_root: docs/technical
+
+# scripts_root: đường dẫn tới scripts (tương đối project root)
+# Plugin tự động resolve theo thứ tự ưu tiên:
+#   1. .agent/technical-plugin/skills/tech-architect/scripts/   (cài trực tiếp)
+#   2. {scripts_root}/                                          (config này nếu set)
+#   3. ~/.claude/plugins/cache/.../skills/tech-architect/scripts/  (cache tự động)
+# scripts_root: scripts/tech-plugin
+
+# ==============================
+# BA Plugin integration
+# ==============================
+ba_integration:
+  enabled: true
+  artifacts_path: docs/business-analysis    # path tới BA artifacts (đọc Charter, UC, Story, NFR, Entity, Screen)
+  auto_link: true                           # tự động chèn ba.* upstream vào tech:meta khi sinh stub
+
+# ==============================
+# Dev Plugin integration (v0.2+)
+# ==============================
+# Phase C C1: dev_integration kích hoạt RTM 3-layer (BA -> Tech -> Dev)
+# - enabled=false (default): RTM Dev-TASK column = "n/a (defer v0.5+)" backward compat
+# - enabled=true: scan dev-plugin TASK frontmatter qua external_registries[].kind=tasks
+#   để populate Dev-TASK column. Cần config external_registries entry kind=tasks bên dưới.
+dev_integration:
+  enabled: false
+  task_path: tasks/items/                  # informational - actual scan path là external_registries.path
+  auto_inject_tech_refs: false             # v0.2 mới bật
+
+# ==============================
+# Cross-plugin Registry Discovery (Phase B.5 R14 + Phase C C1 expansion)
+# ==============================
+# Allow tech-plugin tools resolve cross-plugin references via explicit user-configured
+# paths. KHÔNG implicit runtime cross-plugin reads (vendor pattern compliance) - explicit
+# user opt-in qua entries below.
+#
+# Schema (Phase C C1 kind enum - per A1):
+#   external_registries:
+#     - kind: dp | tasks | tech_artifacts   # Required v0.5+; missing defaults `dp` (V3 backward compat)
+#       prefix: <id-prefix>                  # vd DP-DEV-, TASK-, ARCH- (kind-specific)
+#       path: <relative-path-to-plugin-root> # vd ../dev-plugin/skills/.../design-principles.md
+#       plugin: <source-plugin-name>         # informational
+#       note: <description>                  # optional human-readable purpose
+#
+# Default: empty list -> backward compat (silent skip cross-plugin refs).
+# Uncomment + adjust paths khi cài cả 2 plugins trong cùng workspace.
+external_registries: []
+# Examples (uncomment khi cần):
+#
+# # 1. DP citation cross-plugin (Phase B.5 R14):
+# - kind: dp
+#   prefix: DP-DEV-
+#   path: ../dev-plugin/skills/dev-workflow/references/design-principles.md
+#   plugin: dev-plugin
+#   note: "Allow cite DP-DEV-* trong tech artifacts (cross-plugin advisory)"
+#
+# # 2. TASK index cho RTM 3-layer (Phase C C1) - cần dev_integration.enabled=true:
+# - kind: tasks
+#   prefix: TASK-
+#   path: ../dev-plugin/tasks/items/
+#   plugin: dev-plugin
+#   note: "Scan dev-plugin TASK frontmatter populate Dev-TASK column trong RTM coverage"
+
+# ==============================
+# Diagram engine
+# ==============================
+diagram_engine:
+  primary: mermaid                          # mermaid | drawio | kroki
+  drawio_export: png                        # post-MVP: png | svg | both
+  kroki_url: ""                             # nếu self-hosted Kroki
+
+# ==============================
+# API specification
+# ==============================
+api:
+  spec_format: openapi-3.1                  # openapi-3.0 | openapi-3.1 | asyncapi-2
+  lint_tool: spectral                       # spectral | redocly | none
+  ruleset: default                          # default = skills/tech-architect/rules/OPENAPI_RULESET.yaml
+                                            # custom = đường dẫn tới ruleset của user (vd ./.spectral.yaml)
+
+# ==============================
+# Templates override (per-project)
+# ==============================
+templates:
+  override_dir: ""                          # rỗng = dùng templates default plugin
+                                            # vd "docs/technical/_templates-custom" để override per-project
+
+# ==============================
+# Database notation
+# ==============================
+db:
+  default_engine: postgresql-18             # postgresql-N | mysql-N | mssql-N | mongo
+  notation: dbml                            # dbml | mermaid-er | plantuml
+
+# ==============================
+# Agent model profiles
+# ==============================
+models:
+  active_profile: performance               # performance | economy | explicit
+  profiles:
+    performance:
+      architect: opus
+      generator: sonnet
+      reviewer: sonnet
+    economy:
+      architect: sonnet
+      generator: haiku
+      reviewer: haiku
+    explicit:
+      architect: opus
+      generator: sonnet
+      reviewer: sonnet
+  per_phase: {}                             # vd: { T1: economy, T2: performance, T3: economy }
+
+# ==============================
+# Validation
+# ==============================
+validation:
+  schema: strict                            # strict | lenient
+  openapi_lint: warn                        # warn | block
+  link_check: block                         # warn | block
+  id_format: warn                           # warn | block (kiểm ID format theo registry)
+  # Content hygiene (warn-level, mặc định tắt): warn khi artifact governed
+  # link vào thư mục scratch hoặc chứa mã taxonomy nội bộ của bản phân tích nháp.
+  # scratch_globs:
+  #   - "docs/raw-docs/draft/**"
+  # internal_code_patterns:
+  #   - '\bgap [A-P]\b'
+
+# ==============================
+# Extensions (opt-in - post-MVP v0.3+)
+# ==============================
+# Schema chi tiết: skills/tech-govtech/plugin.config.schema.yml (v0.3+)
+#
+# extensions:
+#   govtech:
+#     enabled: true                         # Bật GovTech extension cho project
+#     project_group: C                      # A | B | C theo NĐ đầu tư công CNTT
+#     tkkt_required: true                   # Thiết kế kỹ thuật bắt buộc
+#     attt_level: 2                         # 1..5 theo NĐ 85 ATTT cấp độ
+#     pdpl_required: false                  # Personal Data Protection Law
+#     cost_estimate_required: true          # Dự toán hạng mục CNTT
+#     multi_level_approval: true            # Multi-level approval (CĐT -> Sở -> UBND)
+#
+# Mặc định extensions disabled - core technical-plugin hoạt động bình thường.
+# Chạy /tech-govtech-init để bật + scaffold starter docs.

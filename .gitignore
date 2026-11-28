@@ -1,0 +1,26 @@
+# sdlc-ecosystem runtime state (gitignored - regenerated per machine)
+.sdlc/server.lock
+.sdlc/runs/
+# Health-score derived state (E-6/FR-016-E): snapshot (delta baseline) + trend
+# series - poll-written by `sdlc health-score`/GET /health-score, per-machine.
+.sdlc/health-score-snapshot.json
+.sdlc/health-score-history.jsonl
+_audit/all.jsonl
+_audit/all.*.json
+_audit/.cache/
+# LLM usage telemetry (cost/tokens/latency per agent run) - per-machine, feeds
+# `sdlc usage`/`run_cost`. NOT the per-artifact governance audit chain (which IS tracked).
+_audit/llm_usage.jsonl
+# Context hydration snapshots (FR-041/ADR-036): diff-vs-last-run material,
+# per-machine derived state - NOT hash-chained audit evidence.
+_audit/.context/
+# Bundle plugin symlinks - point at ~/.sdlc-ecosystem/plugins/ which is
+# per-user. Tracked plugin sources live in their own repos.
+plugins/
+# ID-reservation scratch (ISSUE-043): the lock is per-machine; the placeholder
+# is a live reservation marker that only disappears when the generating agent
+# overwrites it with the real artifact. Reserve-then-abandon leaves both behind
+# and they must never reach a commit.
+.id-registry.lock
+.id-registry.acquired
+*.placeholder.tmp

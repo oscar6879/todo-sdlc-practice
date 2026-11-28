@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; background: #f5f5f4; color: #1c1917; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.5rem; }
+
+#add-form { display: flex; flex-wrap: wrap; gap: 8px; }
+#add-form input[type="text"] { flex: 1 1 200px; }
+input, select, button { font: inherit; padding: 8px; }
+button { cursor: pointer; }
+
+#error { color: #b91c1c; min-height: 1.2em; margin: 8px 0; }
+
+.filters { display: flex; gap: 8px; margin-bottom: 8px; }
+.filters button[aria-pressed="true"] { background: #1c1917; color: #fff; }
+
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; align-items: center; gap: 8px; padding: 8px; margin-bottom: 6px;
+     background: #fff; border-radius: 6px; border: 1px solid #e7e5e4; }
+li .name { flex: 1; word-break: break-word; }
+li .meta { font-size: 0.85rem; color: #57534e; white-space: nowrap; }
+li.done .name { text-decoration: line-through; color: #78716c; }
+li.overdue { border-color: #dc2626; background: #fef2f2; }
+li.overdue .meta { color: #b91c1c; font-weight: 600; }
+
+.note { font-size: 0.8rem; color: #78716c; margin-top: 24px; }
+
+@media (max-width: 480px) {
+  li { flex-wrap: wrap; }
+  li .meta { order: 3; flex-basis: 100%; white-space: normal; }
+}
